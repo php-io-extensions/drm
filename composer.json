@@ -1,0 +1,55 @@
+{
+    "name": "php-io-extensions/drm",
+    "type": "php-ext",
+    "description": "1:1 PHP bindings of libdrm's mode setting: connectors, modes, dumb buffers and framebuffers",
+    "keywords": [
+        "drm",
+        "kms",
+        "libdrm",
+        "display",
+        "framebuffer",
+        "dumb-buffer",
+        "linux",
+        "php-ext"
+    ],
+    "license": "MIT",
+    "version": "0.11.0",
+    "authors": [
+        {
+            "name": "Project Saturn Studios, LLC",
+            "email": "info@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        }
+    },
+    "php-ext": {
+        "extension-name": "drm",
+        "priority": 30,
+        "support-zts": true,
+        "support-nts": true,
+        "os-families": [
+            "linux"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-drm",
+                "description": "Enable the drm extension",
+                "needs-value": false
+            }
+        ]
+    }
+}
