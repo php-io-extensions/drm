@@ -107,9 +107,20 @@ bool phpdr_i32(zend_long value, uint32_t arg_num, int *out)
 	return true;
 }
 
+/* Whether a PHP int is outside a uint32_t. Where a PHP int is 32 bits it holds every one by its bits. */
+static bool phpdr_past_u32(zend_long value)
+{
+#if SIZEOF_ZEND_LONG > 4
+	return value < 0 || value > (zend_long) UINT32_MAX;
+#else
+	(void) value;
+	return false;
+#endif
+}
+
 bool phpdr_u32(zend_long value, uint32_t arg_num, uint32_t *out)
 {
-	if (value < 0 || value > (zend_long) UINT32_MAX) {
+	if (phpdr_past_u32(value)) {
 		zend_argument_value_error(arg_num, "must be between 0 and %u", UINT32_MAX);
 		return false;
 	}
@@ -197,7 +208,7 @@ bool phpdr_fields_in(zend_object *obj, uint32_t arg_num, const phpdr_field *fiel
 			return false;
 		}
 		value = zval_get_long(z);
-		if (value < 0 || value > (fields[i].size == 2 ? (zend_long) UINT16_MAX : (zend_long) UINT32_MAX)) {
+		if (fields[i].size == 2 ? (value < 0 || value > (zend_long) UINT16_MAX) : phpdr_past_u32(value)) {
 			zend_argument_value_error(arg_num, "property $%s does not fit its %zu-byte field", fields[i].name, fields[i].size);
 			return false;
 		}
