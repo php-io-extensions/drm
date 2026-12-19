@@ -15,8 +15,8 @@ if test "$PHP_DRM" != "no"; then
     AC_DEFINE([PHPDR_PROBES], [1], [Kept refusal sites can be turned off through env PHPDR_PROBE_OFF])
   fi
 
-  dnl libdrm 2.4.125 is the floor: Ubuntu 24.04 ships it. The library is the distribution's.
-  PKG_CHECK_MODULES([LIBDRM], [libdrm >= 2.4.125])
+  dnl libdrm 2.4.124 is the floor: Debian 13 ships it. The library is the distribution's.
+  PKG_CHECK_MODULES([LIBDRM], [libdrm >= 2.4.124])
   PHP_EVAL_INCLINE([$LIBDRM_CFLAGS])
   PHP_EVAL_LIBLINE([$LIBDRM_LIBS], [DRM_SHARED_LIBADD])
   PHP_SUBST([DRM_SHARED_LIBADD])

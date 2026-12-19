@@ -61,7 +61,7 @@ drmModeDirtyFB($fd, $fb, [$clip], 1);
 |---|---|
 | OS | Linux |
 | PHP | 8.4 or newer, NTS or ZTS |
-| Library | libdrm 2.4.125 or newer |
+| Library | libdrm 2.4.124 or newer |
 
 Your user needs access to `/dev/dri/card*`: usually the `video` group.
 

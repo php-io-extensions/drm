@@ -1364,59 +1364,77 @@ const DRM_FORMAT_Q410 = UNKNOWN;
  */
 const DRM_FORMAT_Q401 = UNKNOWN;
 
+#ifdef DRM_FORMAT_S010
 /**
  * @var int
  * @cvalue DRM_FORMAT_S010
  */
 const DRM_FORMAT_S010 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S210
 /**
  * @var int
  * @cvalue DRM_FORMAT_S210
  */
 const DRM_FORMAT_S210 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S410
 /**
  * @var int
  * @cvalue DRM_FORMAT_S410
  */
 const DRM_FORMAT_S410 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S012
 /**
  * @var int
  * @cvalue DRM_FORMAT_S012
  */
 const DRM_FORMAT_S012 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S212
 /**
  * @var int
  * @cvalue DRM_FORMAT_S212
  */
 const DRM_FORMAT_S212 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S412
 /**
  * @var int
  * @cvalue DRM_FORMAT_S412
  */
 const DRM_FORMAT_S412 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S016
 /**
  * @var int
  * @cvalue DRM_FORMAT_S016
  */
 const DRM_FORMAT_S016 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S216
 /**
  * @var int
  * @cvalue DRM_FORMAT_S216
  */
 const DRM_FORMAT_S216 = UNKNOWN;
+#endif
 
+#ifdef DRM_FORMAT_S416
 /**
  * @var int
  * @cvalue DRM_FORMAT_S416
  */
 const DRM_FORMAT_S416 = UNKNOWN;
+#endif
 
 /**
  * @var int

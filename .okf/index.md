@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-drm
 
-libdrm's mode setting bound 1:1. Version 0.11.0, floor libdrm 2.4.125. Linux only.
+libdrm's mode setting bound 1:1. Version 0.12.0, floor libdrm 2.4.124. Linux only.
 
 # API
 

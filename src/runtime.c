@@ -16,7 +16,7 @@ static zend_object_handlers phpdr_handlers;
 
 static zend_always_inline phpdr_handle *phpdr_handle_from(zend_object *obj)
 {
-	return (phpdr_handle *) ((char *) obj - XtOffsetOf(phpdr_handle, std));
+	return (phpdr_handle *) ((char *) obj - offsetof(phpdr_handle, std));
 }
 
 static zend_object *phpdr_create_object(zend_class_entry *ce)
@@ -50,7 +50,7 @@ static void phpdr_free_object(zend_object *object)
 void phpdr_handle_setup(zend_class_entry *ce)
 {
 	memcpy(&phpdr_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	phpdr_handlers.offset = XtOffsetOf(phpdr_handle, std);
+	phpdr_handlers.offset = offsetof(phpdr_handle, std);
 	phpdr_handlers.free_obj = phpdr_free_object;
 	phpdr_handlers.clone_obj = NULL;
 	ce->create_object = phpdr_create_object;

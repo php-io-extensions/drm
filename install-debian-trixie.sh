@@ -93,7 +93,7 @@ PHP_VER_ID="$(php -r 'echo PHP_VERSION_ID;')"
 
 command -v cc >/dev/null 2>&1 || die "cc not found — install: apt install build-essential"
 
-pkg-config --exists "libdrm >= 2.4.125" 2>/dev/null || die "libdrm 2.4.125 or newer is not installed — install: apt install libdrm-dev pkg-config"
+pkg-config --exists "libdrm >= 2.4.124" 2>/dev/null || die "libdrm 2.4.124 or newer is not installed — install: apt install libdrm-dev pkg-config"
 
 PHP_BIN_REAL="$(php -r 'echo PHP_BINARY;' 2>/dev/null)"
 PHP_BIN_DIR="$(dirname "$PHP_BIN_REAL")"
